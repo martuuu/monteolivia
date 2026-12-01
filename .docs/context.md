@@ -17,8 +17,8 @@
 
 |                              | Baja (abr–jun, oct–nov) | Alta (jul–sep, dic–mar) |
 | ---------------------------- | ----------------------- | ----------------------- |
-| D1 y D2 (hasta 6)            | 4 pax 140 · 5/6 pax 170 | 4 pax 150 · 5/6 pax 185 |
-| D3 (hasta 4)                 | 2 pax 100 · 3/4 pax 125 | 2 pax 110 · 3/4 pax 135 |
+| D1 y D2 (hasta 6)            | 1 a 4 personas 140 · 5 o 6 personas 170 | 1 a 4 personas 150 · 5 o 6 personas 185 |
+| D3 (hasta 4)                 | 1 o 2 personas 100 · 3 o 4 personas 125 | 1 o 2 personas 110 · 3 o 4 personas 135 |
 | D4 (hasta 4)                 | 135                     | 145                     |
 | D5 (2, monoambiente 4° piso) | 69                      | 79                      |
 
@@ -29,3 +29,11 @@
 - Fotos originales: `images/` (no se versiona; renombradas `apartment-N`, `landscape-N`, `video-N`, mapa en `images/rename-map.csv`).
 
 **Decisiones tomadas (25/10/2026):** idiomas por ruta (ES `/`, EN `/en`); GA4 directo; página de departamentos + 5 fichas; reseñas reales + formulario por email (Resend); copy enriquecido con datos reales; hero con imagen (componente de video listo, inactivo: los videos del cliente son verticales); solo fotos propias; Vercel Hobby.
+
+**Normas de la casa** (publicaciones de Airbnb, 11/2026): check-in 14 a 20 h (fuera de horario, recargo de U$S 20), check-out hasta las 10 h, sin mascotas, no fumar ni vapear, silencio de 23 a 8 h, sin fiestas ni visitas, documento de todos los huéspedes. Airbnb además dice "solo familias, no grupos de jóvenes" (no se publica en el sitio hasta que el cliente lo decida). Cámaras en cochera, ingreso y pasillos.
+
+**Ubicación verificada:** -54.8187886, -68.3337861. Distancias (OSRM): centro 7 min en auto / ~35 min a pie, puerto 7 min en auto / ~40 min a pie, aeropuerto ~10 min en auto, supermercados y taxis a 2 cuadras.
+
+**Iteración 1.2 (05/11/2026):** feedback del cliente. Lenguaje de "consultar" en lugar de "reservar", servicios destacados arriba, diferencias y tarifas claras en las cards, ubicación con distancias y Google Maps, opiniones recientes, preguntas frecuentes y nuevo orden de la home. Detalle en `copy-changes.md`, `design-deviations.md` y `pending.md`.
+
+**Confirmado por Martín (01/12/2026):** los precios publicados son los vigentes, sin fechas especiales; se responde en el idioma de la consulta; sin campañas de publicidad activas. Dominio: titular Gustavo (NIC Argentina, vence 07/07/2027), DNS en servidoraweb (Pymesign), correo `info@` en el mismo hosting que la web vieja.

@@ -44,3 +44,58 @@ En `messages/*.json` → `Meta`. Orientados a "departamentos en Ushuaia", "alqui
 - Textos nuevos de excursiones (Glaciar Martial, invierno, city tour, lagos).
 - Que la limpieza cada 3 días y el resto del equipamiento siguen vigentes.
 - Qué reseñas publicar (se eligieron las más cortas y recientes).
+
+## Iteración 1.2 · feedback del cliente (05/11/2026)
+
+| Dónde | Antes | Ahora | Archivo |
+| --- | --- | --- | --- |
+| Hero y footer | Tu lugar en el fin del mundo | **Tu refugio en el Fin del Mundo** / Your retreat at the End of the World | `Hero.*`, `Footer.tagline` |
+| Bajada del hero | … en una zona tranquila de Ushuaia, con las montañas siempre a la vista | … en una zona tranquila de Ushuaia, con supermercados a dos cuadras y el centro a 7 minutos en auto | `Hero.lead` |
+| Botones de WhatsApp | Reservar / Reservar por WhatsApp / Consultar por WhatsApp | **Consultanos por WhatsApp** (header, hero, cards, menú, FAQ) | `Common.askWhatsapp`, `Nav.waCta` |
+| Sección del formulario | Reservas · Reservá tu estadía | **Consultas · Consultanos por tu estadía** | `Booking.eyebrow/title` |
+| Menú | Departamentos · Tarifas · Huéspedes · Reservar | Departamentos · Tarifas · **Ubicación** · **Opiniones** + CTA de WhatsApp | `Nav` |
+| Datos rápidos | Wi-Fi · Gratis en todas las unidades / Lockers · Y lavasecarropas para tu equipo | **Wi-Fi gratis** · En todas las unidades / Lockers · Para esquís, botas y valijas | `Facts` |
+| Franja nueva | — | "Incluido en tu estadía": Wi-Fi, ropa blanca, limpieza cada 3 días, Nespresso, lavasecarropas, lavavajillas, guardado de equipaje | `src/data/services.ts` |
+| Cards de la home | Línea de comodidades igual en las 5 | Distribución propia (dormitorios, camas, sofá cama, balcón, vista) + "Hasta 6 huéspedes" + aviso de escalera del D5 | `apartments.ts` → `layout`, `notes` |
+| Tarifas | "4 pax", "5/6 pax", "2 pax" | "1 a 4 personas", "5 o 6 personas", "1 o 2 personas", "Hasta 4 personas", "2 personas" + "Valores por departamento y por noche, en dólares (U$S)" en la bajada de Tarifas (los meses ya estaban en cada tarjeta de temporada) | `tierLabel()`, `Rates.unit` |
+| Ubicación | 4 viñetas ("A 20 minutos a pie del centro y del puerto") | Distancias con modo: supermercados 200 m · 3 min a pie; centro 7 min en auto · 35 min a pie; puerto 7 min en auto · 40 min a pie; aeropuerto 10 min en auto | `src/data/location.ts` |
+| Excursiones | "Coordinamos excursiones y traslados… armamos tu itinerario"; columna "Contacto" con "reservamos por vos / lo coordinamos" | "Te recibimos con folletería e información turística y te ayudamos a organizar tu estadía…"; columna **"Cómo ir"** sin promesas | `Tours.lead`, `tours.ts` |
+| Preguntas frecuentes (nueva) | — | 7 respuestas confirmadas (Airbnb + sitio anterior). Pago, seña, cancelación y estadía mínima quedan ocultas | `src/data/faq.ts` |
+| Opiniones | 21 reseñas 2019–2023 con 5★ asignadas | 3 reseñas de Airbnb 2026 primero (5★ reales, con fuente). Las del sitio anterior van sin estrellas. Salen Andrea ("20 min en auto") y Jochen ("15 min a pie") porque contradecían las distancias | `src/data/reviews.ts` |
+| Formulario | Huéspedes y depto independientes; email abría el correo | Deptos que no entran quedan deshabilitados "(hasta N)"; campo "Tu email"; envío real (Resend) con fallback; "¿Todavía organizando el viaje?" → WhatsApp | `BookingForm`, `send-enquiry.ts` |
+
+### Ajustes del 01/12/2026
+
+| Dónde | Ahora | Archivo |
+| --- | --- | --- |
+| Header, cards de la home, Ubicación | "Consultanos" (EN "Message us") + ícono de WhatsApp | `Common.ask`, `Common.viaWhatsapp` |
+| Ubicación | Título "Cerca de todo, sin el ruido del centro" (EN "Close to everything, away from the downtown bustle") | `Location.title` |
+| /departamentos | "Incluido en todos los departamentos · Todo lo necesario, en cualquiera que elijas · Los cinco tienen los mismos servicios. Lo que cambia es la distribución, las camas y el balcón." | `ApartmentsPage.included*` |
+| Comodidades de cada depto | Mismos textos que los servicios (Wi-Fi gratis, ropa blanca, limpieza cada 3 días, Nespresso, lavasecarropas, lavavajillas, locker, guardado de equipaje, estacionamiento) + Smart TV, calefacción, cocina, caja de seguridad | `services.ts` → `commonAmenities` |
+| Hero | Se quitó "Ushuaia · Tierra del Fuego" | — |
+
+### Definiciones del 01/12/2026 (segunda tanda)
+
+| Dónde | Ahora | Archivo |
+| --- | --- | --- |
+| D5, ficha y /departamentos | "Bueno saber" → **"Info adicional"**, con el texto del sitio actual: "El departamento se encuentra en el 4° piso. Se accede con ascensor hasta el 3° piso y luego hay un tramo por escalera." (EN, también del sitio actual: "The apartment is located on the 4th floor. It is accessed by elevator to the 3rd floor and then by stairs.") | `apartments.ts` → `notes`, `Apartment.goodToKnow` |
+| Card del D5 (home) | sin la nota de la escalera | — |
+| Locker | "con llave **en planta baja**" (dato del sitio actual) | `faq.ts`, `services.ts` |
+| Opiniones | 3 reseñas de Google (2025–2026) + "★ 5,0 · 22 opiniones en Google · Ver todas en Google" | `reviews.ts`, `site.google`, `Guests.googleCount/googleSee` |
+
+### Revisión del inglés (01/12/2026)
+
+Se repasaron todos los textos en inglés contra el español y contra el sitio actual en producción.
+
+| Criterio | Antes | Ahora |
+| --- | --- | --- |
+| Variante | mezcla de británico y americano ("enquiries", "cosy", "travelling", "centres", "take-away") | **inglés americano**, como el sitio actual ("cozy", "elevator", "downtown"): "inquiry", "traveling", "resorts", "takeout" |
+| Moneda | "U$S 140" (notación argentina) | "US$140" en inglés; en español sigue "U$S 140" (`money()` en `apartments.ts`) |
+| Tramos de tarifa | "1–4 people" | "1–4 guests", como en el resto del sitio |
+| Camas | "large single beds" | "twin beds" (así las llama el sitio actual) |
+| Calcos del español | "Comfortable and complete", "Served table", "we advise you", "all services included" | "Comfortable and fully equipped", "Table setting", "ask us for advice", "all amenities included" |
+| Sección de consultas | "Enquiries" | "Contact" en el menú y el título; "inquiry" en las frases |
+| D5 | "It is accessed by elevator to the 3rd floor and then by stairs." (sitio actual) | "The elevator goes up to the 3rd floor, and from there it is one flight of stairs." |
+| Accesibilidad | el nav de escritorio se anunciaba "Principal" también en inglés; el cambio a inglés se anunciaba en español con voz inglesa | "Main" en inglés; "View this site in English" |
+
+Un test (`tests/unit/content.test.ts`) verifica que no vuelvan las grafías británicas ni "U$S" a los textos en inglés, y que los dos idiomas tengan las mismas claves.

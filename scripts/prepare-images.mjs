@@ -2,7 +2,7 @@
 /**
  * Optimiza las fotos originales para la web (idempotente).
  *   images/apartments/depto-N/*.jpg    → public/images/apartments/depto-N/  (lado mayor ≤2048px)
- *   images/building/*.jpg              → public/images/building/  (fachada, lockers, desayunos)
+ *   images/building/*.jpg              → public/images/building/  (fachada, lockers, cochera, mesa servida)
  *   images/landscapes/landscape-N.jpg  → public/images/landscapes/  (excluye fotos sin derechos confirmados)
  *   design/extracted/* (AVIF/PNG)      → public/images/hero/ y public/images/brand/
  * Requiere haber corrido antes: python3 -I scripts/extract-design.py
@@ -14,6 +14,12 @@ import sharp from 'sharp'
 const OUT = path.resolve('public/images')
 // Fotos que parecen descargadas de internet (chicas, sobresaturadas): no se publican hasta confirmar derechos.
 export const EXCLUDED_LANDSCAPES = [7, 12, 13, 18, ...Array.from({ length: 15 }, (_, i) => 22 + i)]
+
+/**
+ * Ajustes de color por carpeta (no tocan los originales). El cliente pidió fotos del D1 más luminosas:
+ * gamma de salida 1.7 levanta sombras y medios sin quemar ventanas. Las carpetas con ajuste se reprocesan siempre.
+ */
+export const ADJUST = { 'depto-1': { gammaOut: 1.7, saturation: 0.97 } }
 
 const jobs = []
 const jpg = (f) => /\.(jpe?g)$/i.test(f)
@@ -28,6 +34,7 @@ if (fs.existsSync(aptRoot)) {
         out: path.join(OUT, 'apartments', d, f.replace(/\.jpe?g$/i, '.jpg')),
         max: 2048,
         q: 80,
+        adjust: ADJUST[d],
       })
     }
   }
@@ -79,12 +86,12 @@ for (const folder of ['apartments', 'building']) {
 let done = 0
 for (const j of jobs) {
   fs.mkdirSync(path.dirname(j.out), { recursive: true })
-  if (fs.existsSync(j.out) && fs.statSync(j.out).mtimeMs > fs.statSync(j.src).mtimeMs) continue
-  await sharp(j.src)
+  if (!j.adjust && fs.existsSync(j.out) && fs.statSync(j.out).mtimeMs > fs.statSync(j.src).mtimeMs) continue
+  let img = sharp(j.src)
     .rotate()
     .resize({ width: j.max, height: j.max, fit: 'inside', withoutEnlargement: true })
-    .jpeg({ quality: j.q, mozjpeg: true, progressive: true })
-    .toFile(j.out)
+  if (j.adjust) img = img.gamma(1, j.adjust.gammaOut).modulate({ saturation: j.adjust.saturation })
+  await img.jpeg({ quality: j.q, mozjpeg: true, progressive: true }).toFile(j.out)
   done++
 }
 if (fs.existsSync(logoLight)) {

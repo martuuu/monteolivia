@@ -21,7 +21,8 @@
 
 - Páginas de contenido local (ES/EN): "Qué hacer en Ushuaia en invierno", "Cómo llegar desde el aeropuerto", "Ushuaia con chicos", una por excursión. Long tail con intención de viaje.
 - FAQ (check-in/out, cancelación, estacionamiento, mascotas, cobro en pesos) — sin schema FAQPage (Google ya no lo muestra), pero suma contenido.
-- Reseñas de Google en el sitio (Places API o carga manual) y `aggregateRating` solo si vienen de una fuente externa verificable.
+- **Puntaje de Google automático** (hoy manual: `site.google`, tarea de mantenimiento del runbook §8). Con la **Places API (New)** de Google: `Place Details` pidiendo solo `rating` y `userRatingCount`, desde el servidor, cacheado 24 h (`'use cache'` + `cacheLife('days')`, la página sigue estática) y con el valor de `site.google` como respaldo si la API falla. Hace falta: proyecto de Google Cloud **con cuenta de facturación** (tarjeta; a nombre del cliente), API key restringida a Places API en una variable de entorno de Vercel (`GOOGLE_PLACES_API_KEY`) y el Place ID de la ficha. Con ~30 consultas por mes el uso entra en la franja gratuita (verificar los precios vigentes al implementarlo). Trabajo estimado: 1–2 h. La misma llamada puede traer las 5 reseñas más relevantes (otro SKU) y habilitar `aggregateRating` en el JSON-LD.
+- Reseñas de Google en el sitio: hoy 3 cargadas a mano (`reviews.ts`). Automatizarlas junto con el punto anterior.
 - Portugués (`/pt`): 4 de las reseñas son de Brasil.
 
 **Conversión**

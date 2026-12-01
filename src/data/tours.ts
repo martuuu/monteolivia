@@ -13,10 +13,10 @@ export const tours: Tour[] = [
     name: { es: 'Canal Beagle', en: 'Beagle Channel' },
     desc: {
       es: 'Navegación al Faro Les Éclaireurs e Isla de los Lobos.',
-      en: 'Sail to Les Éclaireurs lighthouse and the sea lion colony.',
+      en: 'Boat trip to Les Éclaireurs Lighthouse and Sea Lion Island.',
     },
-    distance: { es: 'Puerto de Ushuaia · a 5 min', en: 'Ushuaia port · 5 min away' },
-    contact: { es: 'Operadores del puerto · reservamos por vos', en: 'Port operators · we book for you' },
+    distance: { es: 'Puerto de Ushuaia · 7 min en auto', en: 'Port of Ushuaia · 7 min by car' },
+    contact: { es: 'Salidas desde el muelle turístico', en: 'Departures from the tourist pier' },
     image: 'hero-maintenance',
   },
   {
@@ -24,10 +24,10 @@ export const tours: Tour[] = [
     name: { es: 'Parque Nacional', en: 'National Park' },
     desc: {
       es: 'Tierra del Fuego y Bahía Lapataia, medio día entre bosques y costa.',
-      en: 'Tierra del Fuego & Lapataia Bay — half a day of forest and coast.',
+      en: 'Tierra del Fuego and Lapataia Bay: half a day among forests and shoreline.',
     },
     distance: { es: '12 km · 20 min en auto', en: '12 km · 20 min by car' },
-    contact: { es: 'Traslado y guía · lo coordinamos', en: 'Transfer & guide · we arrange it' },
+    contact: { es: 'En auto, transfer o excursión', en: 'By car, shuttle or guided tour' },
     image: 'landscape-45',
   },
   {
@@ -35,7 +35,7 @@ export const tours: Tour[] = [
     name: { es: 'Tren del Fin del Mundo', en: 'End of the World Train' },
     desc: {
       es: 'El histórico ferrocarril austral, dentro del Parque Nacional.',
-      en: 'The historic southern railway, inside the National Park.',
+      en: 'The historic Southern Fuegian Railway, inside the National Park.',
     },
     distance: { es: '8 km · 15 min en auto', en: '8 km · 15 min by car' },
     contact: { es: 'Estación del Fin del Mundo · boletería', en: 'End of the World Station · ticket office' },
@@ -46,10 +46,10 @@ export const tours: Tour[] = [
     name: { es: 'Laguna Esmeralda', en: 'Laguna Esmeralda' },
     desc: {
       es: 'Trekking de día completo hasta la laguna turquesa.',
-      en: 'Full-day trek to the turquoise lagoon.',
+      en: 'Full-day hike to the turquoise lagoon.',
     },
     distance: { es: '18 km · 25 min en auto', en: '18 km · 25 min by car' },
-    contact: { es: 'Guías habilitados · lo coordinamos', en: 'Licensed guides · we arrange it' },
+    contact: { es: 'Por tu cuenta o con guías habilitados', en: 'On your own or with licensed guides' },
     image: 'landscape-9',
   },
   {
@@ -59,8 +59,11 @@ export const tours: Tour[] = [
       es: 'Sin salir de la ciudad: miradores panorámicos, casa de té y el sendero al glaciar.',
       en: 'Without leaving town: panoramic viewpoints, a tea house and the trail up to the glacier.',
     },
-    distance: { es: 'A 10 min de los departamentos', en: '10 min from the apartments' },
-    contact: { es: 'Sendero libre · te pasamos el recorrido', en: 'Self-guided trail · we share the route' },
+    distance: { es: '15 min en auto', en: '15 min by car' },
+    contact: {
+      es: 'Sendero libre · te pasamos el recorrido',
+      en: 'Self-guided trail · we’ll share the route',
+    },
     image: 'landscape-41',
   },
   {
@@ -70,8 +73,8 @@ export const tours: Tour[] = [
       es: 'Esquí, raquetas y paseos en la nieve: una de las temporadas más largas del país.',
       en: 'Skiing, snowshoeing and snow walks: one of the longest seasons in the country.',
     },
-    distance: { es: 'Centros invernales · 20–30 min', en: 'Winter centres · 20–30 min' },
-    contact: { es: 'Locker para tu equipo · te asesoramos', en: 'Locker for your gear · we advise you' },
+    distance: { es: 'Centros invernales · 20–30 min en auto', en: 'Winter resorts · 20–30 min by car' },
+    contact: { es: 'Locker para tu equipo · te asesoramos', en: 'Locker for your gear · ask us for advice' },
     image: 'landscape-3',
   },
   {
@@ -79,21 +82,21 @@ export const tours: Tour[] = [
     name: { es: 'City tour', en: 'City tour' },
     desc: {
       es: 'El casco céntrico en diez cuadras: la calle San Martín, museos y la costanera.',
-      en: 'Downtown in ten blocks: San Martín street, museums and the waterfront.',
+      en: 'Downtown in ten blocks: San Martín Street, museums and the waterfront.',
     },
-    distance: { es: 'Centro · 20 min a pie', en: 'Downtown · 20 min on foot' },
-    contact: { es: 'A tu ritmo · te damos recomendaciones', en: 'At your own pace · we share our tips' },
+    distance: { es: 'Centro · 7 min en auto · 35 min a pie', en: 'Downtown · 7 min by car · 35 min on foot' },
+    contact: { es: 'A tu ritmo · te damos recomendaciones', en: 'At your own pace · we’ll share our tips' },
     image: 'hero-404',
   },
   {
     id: 'lagos',
-    name: { es: 'Lagos Escondido y Fagnano', en: 'Escondido & Fagnano lakes' },
+    name: { es: 'Lagos Escondido y Fagnano', en: 'Lakes Escondido and Fagnano' },
     desc: {
       es: 'Excursión de día completo por la ruta 3, entre bosques, montañas y uno de los lagos más grandes de América.',
       en: 'A full-day trip along Route 3 through forests and mountains to one of the largest lakes in the Americas.',
     },
-    distance: { es: '≈100 km · día completo', en: '≈100 km · full day' },
-    contact: { es: 'Operadores locales · lo coordinamos', en: 'Local operators · we arrange it' },
+    distance: { es: '≈100 km en auto · día completo', en: '≈100 km by car · full day' },
+    contact: { es: 'En auto o con operadores locales', en: 'By car or with local operators' },
     image: 'landscape-37',
   },
 ]

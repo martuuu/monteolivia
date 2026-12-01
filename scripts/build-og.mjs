@@ -12,31 +12,31 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 const pages = [
   {
     file: 'home-es',
-    img: 'hero/hero-home',
+    img: 'apartments/depto-4/depto-4-04',
     eyebrow: 'USHUAIA · TIERRA DEL FUEGO',
     title: 'Departamentos en Ushuaia',
-    sub: 'Tu lugar en el fin del mundo',
+    sub: 'Tu refugio en el Fin del Mundo',
   },
   {
     file: 'home-en',
-    img: 'hero/hero-home',
+    img: 'apartments/depto-4/depto-4-04',
     eyebrow: 'USHUAIA · TIERRA DEL FUEGO',
     title: 'Apartments in Ushuaia',
-    sub: 'Your place at the end of the world',
+    sub: 'Your retreat at the End of the World',
   },
   {
     file: 'apartments-es',
-    img: 'apartments/depto-3/depto-3-portada',
+    img: 'apartments/depto-4/depto-4-portada',
     eyebrow: 'MONTE OLIVIA SUITES',
     title: '5 departamentos en Ushuaia',
-    sub: 'De 2 a 6 huéspedes · cocina completa · Wi-Fi',
+    sub: 'De 2 a 6 huéspedes · cocina completa · Wi-Fi gratis',
   },
   {
     file: 'apartments-en',
-    img: 'apartments/depto-3/depto-3-portada',
+    img: 'apartments/depto-4/depto-4-portada',
     eyebrow: 'MONTE OLIVIA SUITES',
     title: '5 apartments in Ushuaia',
-    sub: '2 to 6 guests · full kitchen · Wi-Fi',
+    sub: '2 to 6 guests · full kitchen · free Wi-Fi',
   },
 ]
 const apts = [

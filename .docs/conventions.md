@@ -33,7 +33,7 @@ tests/unit · tests/e2e
 
 ## Componentes
 
-- **Server por defecto.** `'use client'` solo con estado o eventos: `SiteHeader`, `LangSwitch`, `ApartmentCarousel`, `ApartmentMosaic`, `ApartmentGallery`, `ApartmentPicker`, `Lightbox`, `Marquee`, `RevealObserver`, `GalleryRows`, `BookingForm`, `ApartmentBooking`, `ReviewModal`, `ToursScroller`, `HeroVideo`, `Analytics`.
+- **Server por defecto.** `'use client'` solo con estado o eventos: `SiteHeader`, `LangSwitch`, `ApartmentCarousel`, `ApartmentMosaic`, `ApartmentGallery`, `ApartmentPicker`, `Lightbox`, `Marquee`, `RevealObserver`, `GalleryRows`, `BookingForm`, `ApartmentBooking`, `ReviewModal`, `ToursScroller`, `HeroVideo`, `HeroSlideshow`, `MapFacade`, `Analytics`.
 - A los componentes cliente se les pasan **textos ya traducidos** por props (no hay mensajes de next-intl en el cliente; el provider solo da el locale a `<Link>`).
 - Plantillas con variables para el cliente: usar `t.raw('clave')` y reemplazar `{i}`, `{total}`, etc. en el componente.
 - Modales/menú/lightbox: `<dialog>` nativo con `showModal()`.
@@ -54,8 +54,12 @@ tests/unit · tests/e2e
 ## Contenido
 
 - Tipo bilingüe: `L<T> = { es: T; en: T }` (`src/data/site.ts`).
+- Inglés: **americano** (como el sitio anterior): "cozy", "inquiry", "traveling", "elevator". Precios con `money()`: "U$S 140" en español y "US$140" en inglés. Hay un test que lo controla.
 - Precio nuevo / cambio de tarifa → `apartments.ts` (`prices.low/high`, tramos por pax). La home, tarifas, fichas y JSON-LD se actualizan solos.
-- Fotos: ids del manifest = nombre del archivo (`'depto-2-portada'`, `'depto-2-05'`, `'edificio-fachada'`, `'landscape-9'`, `'hero-home'`). Para sumar una foto a un depto: copiarla a `images/apartments/depto-N/`, correr `npm run images:prepare && npm run images:manifest` y agregarla en `images` del depto en `src/data/apartments.ts` (las 5 primeras, horizontales, arman el mosaico). Un test verifica que cada depto use solo fotos de su carpeta y empiece por su portada.
+- Fotos: ids del manifest = nombre del archivo (`'depto-2-portada'`, `'depto-2-05'`, `'edificio-fachada'`, `'landscape-9'`, `'hero-home'`). Para sumar una foto a un depto: copiarla a `images/apartments/depto-N/`, correr `npm run images:prepare && npm run images:manifest` y agregarla en `images` del depto en `src/data/apartments.ts` (las 5 primeras, horizontales, arman el mosaico). Un test verifica que cada depto use solo fotos de su carpeta (más las compartidas de `images/building`), empiece por su portada y cierre con las compartidas. Aclarar o corregir el color de una carpeta: `ADJUST` en `scripts/prepare-images.mjs`.
+- Precios: las etiquetas salen de `tierLabel()` en "personas" (nunca "pax").
+- Preguntas frecuentes: `src/data/faq.ts`. `answer: null` = no se publica.
+- "Wi-Fi" visible: pasarlo por `noBreak()` (`components/ui/NoBreak.tsx`) para que no se corte.
 
 ## Routing
 

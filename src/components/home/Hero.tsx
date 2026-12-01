@@ -3,13 +3,16 @@ import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { site, waUrl } from '@/data/site'
 import { WhatsAppIcon } from '@/components/icons'
-import { Photo } from '@/components/ui/Photo'
+import { Photo, imageSrc } from '@/components/ui/Photo'
+import type { Locale } from '@/i18n/routing'
 import { btnGhostDark, btnOrange } from '@/components/ui/styles'
 import { HeroVideo } from './HeroVideo'
 import { HeroTitle } from './HeroTitle'
+import { HeroSlideshow } from './HeroSlideshow'
 
-export async function Hero() {
+export async function Hero({ locale }: { locale: Locale }) {
   const t = await getTranslations('Hero')
+  const [first, ...rest] = site.heroSlides
   const c = await getTranslations('Common')
   const shadow = '[text-shadow:0_1px_14px_rgba(7,27,38,.7),0_1px_2px_rgba(7,27,38,.5)]'
   return (
@@ -18,44 +21,45 @@ export async function Hero() {
       data-section="hero"
       className="bg-ink relative flex min-h-svh items-end overflow-hidden"
     >
-      <div className="animate-mo-zoom absolute inset-0">
-        <Photo
-          id="hero-home"
-          alt={t('imageAlt')}
-          fill
-          fetchPriority="high"
-          loading="eager"
-          sizes="100vw"
-          className="object-cover object-[center_30%]"
+      <div className="absolute inset-0">
+        <HeroSlideshow
+          first={
+            <Photo
+              id={first.id}
+              alt={first.alt[locale]}
+              fill
+              fetchPriority="high"
+              loading="eager"
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+          }
+          rest={rest.map((s) => (
+            <Photo
+              key={s.id}
+              id={s.id}
+              alt={s.alt[locale]}
+              fill
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+          ))}
+          labels={{
+            group: t('slidesLabel'),
+            slide: t.raw('slideLabel'),
+            pause: t('pause'),
+            play: t('play'),
+          }}
         />
         {site.heroVideo && (
-          <HeroVideo
-            mp4={site.heroVideo.mp4}
-            webm={site.heroVideo.webm}
-            poster="/images/hero/hero-home.jpg"
-          />
+          <HeroVideo mp4={site.heroVideo.mp4} webm={site.heroVideo.webm} poster={imageSrc(first.id).src} />
         )}
       </div>
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,40,54,.32)_0%,rgba(11,40,54,.04)_38%,rgba(7,27,38,.72)_78%,rgba(7,27,38,.94)_100%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_75%_at_18%_88%,rgba(7,27,38,.78)_0%,rgba(7,27,38,.45)_45%,rgba(7,27,38,0)_100%)]" />
+      {/* Las fotos interiores son mucho más claras que la de la montaña: se oscurece arriba (nav) y, sobre todo,
+          la zona del texto (abajo a la izquierda), dejando el resto de la foto luminoso. */}
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,40,54,.42)_0%,rgba(11,40,54,.06)_30%,rgba(7,27,38,.2)_52%,rgba(7,27,38,.78)_80%,rgba(7,27,38,.95)_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_80%_at_16%_88%,rgba(7,27,38,.86)_0%,rgba(7,27,38,.55)_45%,rgba(7,27,38,0)_100%)]" />
       <div className="relative z-2 max-w-[880px] px-[clamp(18px,5vw,64px)] pt-32 pb-[clamp(80px,11vh,112px)]">
-        <p className="mo-rise bg-night/55 text-orange m-0 mb-5 inline-flex items-center gap-2.5 rounded-full border border-white/20 px-4 py-2 text-[clamp(14px,1.5vw,17px)] font-semibold tracking-[3px] uppercase backdrop-blur-sm [text-shadow:none]">
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" />
-            <circle cx="12" cy="9.5" r="2.5" />
-          </svg>
-          {t('eyebrow')}
-        </p>
         <HeroTitle
           lead={t('titleLead')}
           soft={t('titleSoft')}
@@ -77,7 +81,7 @@ export async function Hero() {
             data-track-location="hero"
           >
             <WhatsAppIcon size={19} />
-            {c('bookWhatsapp')}
+            {c('askWhatsapp')}
           </a>
           <Link
             href="/departamentos"

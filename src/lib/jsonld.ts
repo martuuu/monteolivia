@@ -1,7 +1,15 @@
-import type { Accommodation, BreadcrumbList, LodgingBusiness, WebSite, WithContext } from 'schema-dts'
+import type {
+  Accommodation,
+  BreadcrumbList,
+  FAQPage,
+  LodgingBusiness,
+  WebSite,
+  WithContext,
+} from 'schema-dts'
 import type { Locale } from '@/i18n/routing'
 import { apartments, commonAmenities, minPrice, allPrices, type Apartment } from '@/data/apartments'
 import { site } from '@/data/site'
+import { petsAllowed, publishedFaq } from '@/data/faq'
 import { imageManifest } from '@/data/image-manifest'
 import { localizedUrl } from './seo'
 
@@ -45,13 +53,13 @@ export function businessJsonLd(locale: Locale): WithContext<LodgingBusiness> {
     name: site.name,
     description:
       locale === 'es'
-        ? 'Cinco departamentos boutique en alquiler temporario en Ushuaia, Tierra del Fuego, en una zona residencial tranquila.'
-        : 'Five boutique vacation apartments in Ushuaia, Tierra del Fuego, in a quiet residential area.',
+        ? 'Cinco departamentos boutique en alquiler temporario en Ushuaia, Tierra del Fuego, a dos cuadras de supermercados y a 7 minutos en auto del centro.'
+        : 'Five boutique vacation apartments in Ushuaia, Tierra del Fuego, two blocks from supermarkets and a 7-minute drive from downtown.',
     url: localizedUrl('/', locale),
     telephone: site.phoneDisplay.replace(/\s/g, ''),
     email: site.email,
     image: [
-      abs(imageManifest['hero-home'].src),
+      abs(imageManifest[site.heroSlides[0].id].src),
       abs(imageManifest['edificio-fachada'].src),
       abs(imageManifest['depto-1-portada'].src),
     ],
@@ -69,11 +77,17 @@ export function businessJsonLd(locale: Locale): WithContext<LodgingBusiness> {
     priceRange: `USD ${Math.min(...allPrices)}–${Math.max(...allPrices)}`,
     currenciesAccepted: 'USD, ARS',
     numberOfRooms: apartments.length,
-    petsAllowed: false,
+    petsAllowed,
+    checkinTime: '14:00',
+    checkoutTime: '10:00',
     availableLanguage: ['es', 'en'],
     sameAs: [site.social.instagram, site.social.facebook, site.social.airbnb],
     amenityFeature: [
-      { '@type': 'LocationFeatureSpecification', name: 'Wi-Fi', value: true },
+      {
+        '@type': 'LocationFeatureSpecification',
+        name: locale === 'es' ? 'Wi-Fi gratis' : 'Free Wi-Fi',
+        value: true,
+      },
       {
         '@type': 'LocationFeatureSpecification',
         name: locale === 'es' ? 'Estacionamiento gratuito' : 'Free parking',
@@ -85,6 +99,21 @@ export function businessJsonLd(locale: Locale): WithContext<LodgingBusiness> {
         value: true,
       },
       { '@type': 'LocationFeatureSpecification', name: locale === 'es' ? 'Cocina' : 'Kitchen', value: true },
+      {
+        '@type': 'LocationFeatureSpecification',
+        name: locale === 'es' ? 'Lavasecarropas' : 'Washer-dryer',
+        value: true,
+      },
+      {
+        '@type': 'LocationFeatureSpecification',
+        name: locale === 'es' ? 'Cafetera Nespresso' : 'Nespresso machine',
+        value: true,
+      },
+      {
+        '@type': 'LocationFeatureSpecification',
+        name: locale === 'es' ? 'Guardado de equipaje' : 'Luggage storage',
+        value: true,
+      },
     ],
     containsPlace: apartments.map((a) => accommodation(a, locale)),
     makesOffer: apartments.map((a) => ({
@@ -131,4 +160,18 @@ export function apartmentJsonLd(a: Apartment, locale: Locale): WithContext<Accom
     { '@context': 'https://schema.org' },
     accommodation(a, locale) as object,
   ) as WithContext<Accommodation>
+}
+
+/** Preguntas frecuentes publicadas (solo las que tienen respuesta confirmada). */
+export function faqJsonLd(locale: Locale): WithContext<FAQPage> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: locale === 'es' ? 'es-AR' : 'en',
+    mainEntity: publishedFaq.map((f) => ({
+      '@type': 'Question',
+      name: f.question[locale],
+      acceptedAnswer: { '@type': 'Answer', text: f.answer[locale] },
+    })),
+  }
 }

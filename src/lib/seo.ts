@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { getPathname } from '@/i18n/navigation'
 import { routing, type Locale } from '@/i18n/routing'
-import { site } from '@/data/site'
+import { isPreviewDeploy, site } from '@/data/site'
 
 type Href = Parameters<typeof getPathname>[0]['href']
 /** Href fijo o por idioma (las fichas tienen slug distinto en ES y EN). */
@@ -35,6 +35,8 @@ export function buildMetadata(opts: {
   return {
     title: { absolute: opts.title },
     description: opts.description,
+    // las previews (link de desarrollo que ve el cliente) no se indexan
+    ...(isPreviewDeploy && { robots: { index: false, follow: false } }),
     alternates: alternates(opts.href, opts.locale),
     openGraph: {
       type: 'website',

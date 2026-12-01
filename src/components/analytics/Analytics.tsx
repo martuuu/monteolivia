@@ -45,8 +45,18 @@ export function Analytics() {
       }
       track(name, params)
     }
+    // Preguntas frecuentes: <details data-faq="id"> manda faq_open solo al abrir (toggle no burbujea: captura)
+    const onToggle = (e: Event) => {
+      const el = e.target
+      if (el instanceof HTMLDetailsElement && el.open && el.dataset.faq)
+        track('faq_open', { question_id: el.dataset.faq, section_id: 'faq' })
+    }
     document.addEventListener('click', onClick, { capture: true })
-    return () => document.removeEventListener('click', onClick, { capture: true })
+    document.addEventListener('toggle', onToggle, { capture: true })
+    return () => {
+      document.removeEventListener('click', onClick, { capture: true })
+      document.removeEventListener('toggle', onToggle, { capture: true })
+    }
   }, [])
 
   // 2) Vista y tiempo por sección (se reinicia en cada cambio de ruta)

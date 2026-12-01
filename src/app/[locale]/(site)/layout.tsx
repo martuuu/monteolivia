@@ -20,11 +20,16 @@ export default async function SiteLayout({ children }: LayoutProps<'/[locale]'>)
       <SiteHeader
         locale={locale}
         labels={{
+          main: n('main'),
           apartments: n('apartments'),
           rates: n('rates'),
-          guests: n('guests'),
-          book: n('book'),
-          bookNow: n('bookNow'),
+          location: n('location'),
+          reviews: n('reviews'),
+          faq: n('faq'),
+          enquiries: n('enquiries'),
+          ask: c('ask'),
+          viaWhatsapp: c('viaWhatsapp'),
+          waCta: n('waCta'),
           menu: n('menu'),
           close: n('close'),
           langLabel: n('langLabel'),
@@ -32,6 +37,7 @@ export default async function SiteLayout({ children }: LayoutProps<'/[locale]'>)
         }}
         phone={site.phoneDisplay}
         phoneHref={waUrl(c('waHello'))}
+        waHref={waUrl(c('waHello'))}
         address={`${site.address.street} · ${site.address.city}`}
       />
       <main id="contenido">{children}</main>

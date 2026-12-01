@@ -1,4 +1,5 @@
 import type { Locale } from '@/i18n/routing'
+import type { ImageId } from './image-manifest'
 
 export type L<T = string> = Record<Locale, T>
 
@@ -17,20 +18,64 @@ export const site = {
     country: 'AR',
     countryName: { es: 'Argentina', en: 'Argentina' } satisfies L,
   },
-  // PENDIENTE: confirmar con el cliente (pin aproximado de la calle Primer Argentino, OpenStreetMap/Nominatim).
-  geo: { lat: -54.81637, lng: -68.33278 },
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Primer+Argentino+108+Ushuaia',
+  // Primer Argentino 108. Coincide con la ficha "Monte Olivia Suites" de Google Maps (el pin viejo estaba ~270 m corrido).
+  geo: { lat: -54.8187886, lng: -68.3337861 },
+  /** Abre la ficha del negocio en Google Maps (la búsqueda por nombre + dirección la resuelve exacta) */
+  mapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=Monte+Olivia+Suites%2C+Primer+Argentino+108%2C+Ushuaia',
+  /** "Cómo llegar": indicaciones hasta la ficha del negocio */
+  directionsUrl:
+    'https://www.google.com/maps/dir/?api=1&destination=Monte+Olivia+Suites%2C+Primer+Argentino+108%2C+Ushuaia',
+  /** Mapa embebido sin API key: muestra la ficha del negocio (nombre, puntaje y pin exacto). */
+  mapsEmbedUrl:
+    'https://maps.google.com/maps?q=Monte%20Olivia%20Suites%2C%20Primer%20Argentino%20108%2C%20Ushuaia&z=16&hl=es&output=embed',
+  /**
+   * Ficha de Google ("Monte Olivia Suites"): puntaje y cantidad de opiniones vistos el 01/12/2026.
+   * MANUAL: se actualiza en el mantenimiento periódico (.docs/runbook.md §8). Automatizarlo: .docs/roadmap.md.
+   */
+  google: { rating: 5, count: 22, checkedAt: '2026-12-01' },
   social: {
     instagram: 'https://www.instagram.com/monteoliviasuites',
     facebook: 'https://www.facebook.com/MonteOliviaSuites',
-    airbnb: 'https://www.airbnb.com.ar/users/show/243098378',
+    airbnb: 'https://www.airbnb.com.ar/users/profile/1469290339358464740',
   },
+  /**
+   * Fotos del hero (carrusel con fundido). La primera es el LCP. Martín propone 3 para que el cliente elija:
+   * cuando elija, dejar solo esa (con una sola foto el carrusel queda fijo).
+   */
+  heroSlides: [
+    {
+      id: 'depto-4-04',
+      alt: {
+        es: 'Balcón del Departamento 4 con vista a Ushuaia',
+        en: 'Apartment 4 balcony overlooking Ushuaia',
+      },
+    },
+    {
+      id: 'depto-3-portada',
+      alt: {
+        es: 'Comedor luminoso del Departamento 3 con salida al balcón',
+        en: 'Bright dining area in Apartment 3 opening onto the balcony',
+      },
+    },
+    {
+      id: 'depto-3-04',
+      alt: { es: 'Vista desde el balcón del Departamento 3', en: 'View from the Apartment 3 balcony' },
+    },
+  ] satisfies { id: ImageId; alt: L }[],
   /** Video de fondo del hero (solo desktop). null = hero con imagen. Ver .docs/roadmap.md */
   heroVideo: null as null | { mp4: string; webm?: string },
   foundingYear: 2019,
   /** Año del copyright (fijo para que las páginas sigan siendo estáticas). */
   copyrightYear: 2026,
 } as const
+
+/**
+ * Deploy de preview/desarrollo en Vercel (rama develop): no se indexa (noindex + robots Disallow).
+ * Se evalúa en el build; local y producción se indexan normal.
+ */
+export const isPreviewDeploy =
+  process.env.VERCEL_ENV === 'preview' || process.env.VERCEL_ENV === 'development'
 
 export const seasons = {
   low: {

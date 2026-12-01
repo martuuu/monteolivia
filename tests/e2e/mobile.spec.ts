@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { prepare } from './helpers'
+import { apartments } from '../../src/data/apartments'
 
 test.beforeEach(async ({ page }) => prepare(page))
 
@@ -45,5 +46,37 @@ test('selector de departamentos: los 5 visibles sin scroll', async ({ page }) =>
 
 test('ficha mobile: carrusel con contador', async ({ page }) => {
   await page.goto('/departamentos/departamento-1')
-  await expect(page.getByText('1 / 16')).toBeVisible()
+  await expect(page.getByText(`1 / ${apartments[0].images.length}`)).toBeVisible()
+})
+
+test('mobile: Wi-Fi nunca se corta entre renglones', async ({ page }) => {
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto('/#esencial')
+    const heights = await page
+      .locator('#esencial span.whitespace-nowrap')
+      .evaluateAll((els) => els.map((e) => e.getClientRects().length))
+    expect(heights.length).toBeGreaterThan(0)
+    for (const rects of heights) expect(rects).toBe(1)
+  }
+})
+
+test('menú mobile: Consultas, Preguntas frecuentes y CTA de WhatsApp', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Menú' }).click()
+  const menu = page.locator('dialog#mo-menu[open]')
+  await expect(menu.getByRole('link', { name: /Opiniones/ })).toBeVisible()
+  await expect(menu.getByRole('link', { name: /Ubicación/ })).toBeVisible()
+  await expect(menu.getByRole('link', { name: /Consultanos por WhatsApp/ })).toHaveAttribute('href', /wa\.me/)
+  await menu.getByRole('link', { name: /Consultas/ }).click()
+  await expect(page).toHaveURL(/#consultas$/)
+})
+
+test('mobile (WebKit): el mapa de Google está visible sin tocar nada', async ({ page }) => {
+  await page.goto('/#ubicacion')
+  const map = page.locator('#ubicacion iframe')
+  await map.scrollIntoViewIfNeeded()
+  await expect(map).toBeVisible()
+  await expect(map).toHaveAttribute('src', /maps\.google\.com/)
+  expect((await map.boundingBox())!.height).toBeGreaterThanOrEqual(360)
 })

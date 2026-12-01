@@ -73,3 +73,21 @@ Abrir `design/Monte Olivia - Sitio v2.dc.html` y `Departamentos.dc.html` en el n
 - [ ] Fotos correctas en cada departamento.
 - [ ] Reseñas elegidas.
 - [ ] Pin del mapa en el edificio.
+
+## 8. Iteración 1.2 (feedback del cliente)
+
+- [ ] Hero: pasan las 3 fotos con fundido; los números cambian de foto y la pausa la detiene. Elegir con el cliente la foto final.
+- [ ] Título "Tu refugio en el Fin del Mundo" (y en el footer).
+- [ ] Header: Departamentos · Tarifas · Ubicación · Opiniones y el botón "Consultanos" (ícono de WhatsApp) abre WhatsApp (probar a 1081, 1280 y 1440 px, y con zoom al 125 %).
+- [ ] Hero sin la píldora "Ushuaia · Tierra del Fuego".
+- [ ] Cards de la home y Ubicación: botón "Consultanos" con ícono verde (sin teléfono). FAQ: "Consultanos por WhatsApp".
+- [ ] Menú mobile: tiene Preguntas frecuentes, Consultas y el botón de WhatsApp.
+- [ ] Home: sin franja de servicios. /departamentos: bloque "Incluido en todos los departamentos" y las mismas frases en "Comodidades" de cada depto. "Wi-Fi" nunca se corta en dos renglones (320 px).
+- [ ] Cards: "Hasta 6 huéspedes", distribución distinta en cada una y "personas" (no "pax"). La card del D5 **no** lleva la nota de la escalera; la ficha del D5 tiene "Info adicional". Tarifas: meses de cada temporada y "por departamento y por noche, en dólares".
+- [ ] Ubicación: título propio y fondo distinto al de Tarifas; distancias con "a pie / en auto" (en mobile se leen sin cortes raros); el mapa de Google se ve sin tocar nada, con la ficha "Monte Olivia Suites" y el pin en el edificio (iPhone y Android).
+- [ ] Opiniones: primero las de Airbnb y Google (2025–2026) con estrellas y fuente; el acceso "opiniones en Google" abre la ficha; `/#huespedes` y `/es/comentarios` llegan a Opiniones.
+- [ ] Preguntas frecuentes: abren y cierran; no aparece ninguna sin respuesta.
+- [ ] Consultas: con 6 huéspedes, D3/D4/D5 quedan deshabilitados; si estaba elegido el D5 y paso a 6, vuelve a "Cualquiera" con aviso. "Enviar por email" pide el email; con Resend llega el correo (Responder a = visitante); sin Resend abre el correo.
+- [ ] Ficha: botón Email despliega el campo de email y envía. Airbnb de D2 y D3 abre su anuncio.
+- [ ] Galerías: D1 sin las fotos de otros deptos; D4 con el comedor de sillas blancas; D3 con el balcón; todas terminan con mesa servida, picada, lockers, cochera y fachada. Fotos del D1 más luminosas.
+- [ ] Link de desarrollo (preview): abre sin login desde una ventana privada (link de Share de Vercel) y `/robots.txt` dice `Disallow: /`.

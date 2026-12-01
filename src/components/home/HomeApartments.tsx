@@ -4,7 +4,7 @@ import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { apartments, apartmentSlug, priceLine, roomCaption } from '@/data/apartments'
 import { seasons, waUrl } from '@/data/site'
-import { PaxIcons } from '@/components/icons'
+import { BedIcon, PaxIcons, WhatsAppIcon } from '@/components/icons'
 import {
   btnOrange,
   btnOutline,
@@ -82,6 +82,11 @@ export async function HomeApartments({ locale }: { locale: Locale }) {
                     {label}
                   </h3>
                   <div className="flex items-center gap-4">
+                    {a.pax > 2 && (
+                      <span className="font-display text-ink text-[26px] leading-[1.1]" aria-hidden="true">
+                        {c('upToWord')}
+                      </span>
+                    )}
                     <span
                       className="font-display text-teal text-[clamp(56px,7vw,76px)] leading-[.9]"
                       aria-hidden="true"
@@ -90,14 +95,20 @@ export async function HomeApartments({ locale }: { locale: Locale }) {
                     </span>
                     <div className="flex flex-col gap-1.5">
                       <span className="font-display text-ink text-[26px] leading-[1.1]">
-                        <span className="sr-only">{a.pax} </span>
-                        {c('guests')}
+                        <span className="sr-only">
+                          {a.pax > 2 ? c('upTo', { n: a.pax }) : c('exactly', { n: a.pax })}
+                        </span>
+                        <span aria-hidden="true">{c('guests')}</span>
                       </span>
                       <PaxIcons count={a.pax} />
                     </div>
                   </div>
                   <p className="text-slate m-0 text-[18px] leading-[1.6]">{a.summary[locale]}</p>
-                  <p className="text-slate m-0 text-base leading-[1.6]">{t('amenityLine')}</p>
+                  {/* Distribución: lo que diferencia a cada depto (dormitorios, camas, sofá cama, balcón, vista) */}
+                  <p className="text-ink m-0 flex gap-2.5 text-[16.5px] leading-[1.55] font-medium">
+                    <BedIcon size={20} className="text-teal mt-0.5 shrink-0" />
+                    {a.layout[locale]}
+                  </p>
                   <div className="mt-1 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-2.5">
                     <div className="border-ink/10 rounded-xl border bg-white px-3.5 py-3">
                       <p className="text-muted m-0 text-[12.5px] font-semibold tracking-[1.5px] uppercase">
@@ -140,7 +151,9 @@ export async function HomeApartments({ locale }: { locale: Locale }) {
                       data-track-location="apartment_card"
                       data-track-apartment={a.n}
                     >
-                      {c('askWhatsapp')}
+                      <WhatsAppIcon size={18} className="text-wa" />
+                      {c('ask')}
+                      <span className="sr-only">{c('viaWhatsapp')}</span>
                     </a>
                   </div>
                 </div>

@@ -1,7 +1,9 @@
 import type { MetadataRoute } from 'next'
-import { site } from '@/data/site'
+import { isPreviewDeploy, site } from '@/data/site'
 
 export default function robots(): MetadataRoute.Robots {
+  // Preview (develop): nada indexable
+  if (isPreviewDeploy) return { rules: [{ userAgent: '*', disallow: '/' }] }
   return {
     rules: [
       {

@@ -20,7 +20,7 @@ Medición del sitio con Google Analytics 4 (gtag directo vía `@next/third-parti
 | `whatsapp_click`                                      | `location`, `apartment`, `link_domain`                                                                            | Cualquier botón/link a WhatsApp                                        |
 | `email_click`                                         | `location`                                                                                                        | Links `mailto:`                                                        |
 | `airbnb_click` / `instagram_click` / `facebook_click` | `location`, `apartment`                                                                                           | Links a redes                                                          |
-| `map_click`                                           | `location`                                                                                                        | "Cómo llegar" (Google Maps)                                            |
+| `map_click`                                           | `location`                                                                                                        | "Cómo llegar" (indicaciones en Google Maps)                           |
 | `cta_click`                                           | `cta_id`, `location`, `apartment`                                                                                 | CTAs internos (ver departamentos, ver depto N, reservar, ver tarifas…) |
 | `nav_click`                                           | `target`, `location`                                                                                              | Header, menú mobile, footer, atajos y paginador de departamentos       |
 | `menu_open`                                           | —                                                                                                                 | Abre el menú mobile                                                    |
@@ -32,10 +32,13 @@ Medición del sitio con Google Analytics 4 (gtag directo vía `@next/third-parti
 | `review_open` / `review_submit`                       | `status` (sent, mailto_fallback, error), `rating`                                                                 | Modal "Dejar comentario"                                               |
 | `tours_scroll`                                        | `direction`                                                                                                       | Flechas del carrusel de excursiones                                    |
 | `hero_video`                                          | `state`                                                                                                           | Solo si se activa el video del hero                                    |
+| `hero_slide`                                          | `slide` (1–3)                                                                                                     | Toca un número del carrusel del hero (sirve para ver qué foto prefieren) |
+| `faq_open`                                            | `question_id`, `section_id` (faq)                                                                                 | Abre una pregunta frecuente (solo al abrir, no al cerrar)              |
+| `booking_email`                                       | `status` (sent, fallback), `source`                                                                               | Resultado del envío por email (Resend o correo del visitante). El email del visitante **no** se manda a GA |
 
-Valores de `section_id`: `hero`, `datos`, `departamentos`, `tarifas`, `huespedes`, `reserva`, `galeria`, `excursiones`, `ubicacion` (home), `depto_1`…`depto_5`, `cierre`.
+Valores de `section_id`: `hero`, `datos`, `departamentos`, `tarifas`, `ubicacion`, `opiniones`, `faq`, `consultas`, `galeria`, `excursiones` (home, en ese orden desde la iteración 1.2), `servicios` (/departamentos), `depto_1`…`depto_5`, `cierre`.
 
-Valores de `location`: `hero`, `nav`, `menu`, `fab` (botón flotante), `apartment_card`, `apartment_widget`, `apartments_page`, `apartment_pager`, `apartments_jump`, `booking`, `location`, `closing`, `footer`, `not_found`, `maintenance`.
+Valores de `location`: `hero`, `nav`, `menu`, `fab` (botón flotante), `apartment_card`, `apartment_widget`, `apartments_page`, `apartment_pager`, `apartments_jump`, `booking`, `booking_quick` ("¿Todavía organizando el viaje?"), `faq`, `menu_cta`, `location`, `closing`, `footer`, `not_found`, `maintenance`.
 
 ## Configuración en GA4 (hacerlo ANTES de publicar: no es retroactivo)
 

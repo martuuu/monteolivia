@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server'
+import { noBreak } from '@/components/ui/NoBreak'
 import { BuildingIcon, CarIcon, GuestsIcon, LockerIcon, WifiIcon } from '@/components/icons/animated'
 
 export async function QuickFacts() {
@@ -32,9 +33,9 @@ export async function QuickFacts() {
             {f.icon}
             <div>
               <p className="font-display text-ink m-0 text-[21px] leading-[1.2] lg:text-[clamp(19px,1.6vw,21px)]">
-                {f.title}
+                {noBreak(f.title)}
               </p>
-              <p className="text-slate mt-1 mb-0 text-[15.5px] leading-[1.45]">{f.text}</p>
+              <p className="text-slate mt-1 mb-0 text-[15.5px] leading-[1.45]">{noBreak(f.text)}</p>
             </div>
           </li>
         ))}

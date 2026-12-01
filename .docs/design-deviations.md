@@ -55,3 +55,31 @@ Todo lo demás replica el diseño: tokens, tipografías, tamaños, espaciados, r
 | Ficha individual                         | mismo mosaico que /departamentos  | galería propia: desktop 1 grande + 4 (66 % del alto), mobile carrusel a ancho completo y alto; precios y consulta fijos a la derecha                                          |
 | Marquees (reseñas y galería)             | animación CSS                     | motor propio (requestAnimationFrame): flechas y swipe avanzan una tarjeta; las dos filas de la galería son clickeables siempre (antes la copia del loop tenía `inert`)        |
 | Navegación entre páginas                 | corte seco                        | fundido sutil con View Transitions (sale 160 ms, entra 380 ms con leve subida); header y WhatsApp quedan fijos                                                                |
+
+## Iteración 1.2 (feedback del cliente, 05/11/2026)
+
+| Elemento | Diseño | Ahora |
+| --- | --- | --- |
+| Hero de la home | foto fija del Monte Olivia | carrusel de 3 fotos de departamentos (fundido + zoom lento), números 1·2·3 y pausa arriba a la derecha, degradé más fuerte en la zona del texto. Cuando el cliente elija, dejar una sola en `site.heroSlides` |
+| Orden de la home | … Tarifas → Huéspedes → Reservas → Galería → Excursiones → Ubicación | Hero → Datos + Servicios → Departamentos → Tarifas → **Ubicación → Opiniones → Preguntas frecuentes → Consultas** → Galería → Excursiones |
+| Servicios | — | franja "Incluido en tu estadía" debajo de los 5 datos rápidos |
+| Cards de departamentos | número + "huéspedes" + comodidades | "Hasta N huéspedes", distribución con ícono, aviso del D5 (la leyenda de temporadas arriba de la lista se ocultó el 01/12) |
+| Ubicación | viñetas + mapa OSM | tabla de distancias con íconos + Google Maps detrás de una fachada propia ("Ver mapa") y link "Abrir en Google Maps" |
+| Preguntas frecuentes | — | sección nueva con acordeón |
+| Reseñas | ★★★★★ en todas | estrellas solo con puntaje real (Airbnb) y fuente visible |
+| Header | CTA "Reservar" a la sección | CTA "Consultanos por WhatsApp" (abre WhatsApp; "WhatsApp" entre 1081 y 1279 px) |
+| Hero de /departamentos | `depto-3-portada` | `depto-4-portada` (para no repetir las fotos del hero de la home) |
+
+### Ajustes de Martín (01/12/2026)
+
+| Elemento | Antes (1.2) | Ahora |
+| --- | --- | --- |
+| Hero de la home | píldora "Ushuaia · Tierra del Fuego" arriba del título | sin píldora (el título va solo) |
+| Hero de /departamentos | píldora "Monte Olivia Suites · Ushuaia" arriba del título | sin píldora |
+| "Bueno saber" del D5 | recuadro naranja en la ficha + nota en la card de la home | "Info adicional": párrafo como el resto de la descripción, solo el título en color; fuera de la card |
+| Opiniones | solo el carrusel | + acceso a la ficha de Google (★ 5,0 · 22 opiniones) a la derecha del título |
+| Clave de tarifas (home, arriba de las cards) | caja con la moneda y las temporadas | **oculta** (01/12): Tarifas ya detalla meses y moneda. El componente `SeasonLegend` queda sin uso por si el cliente la pide de vuelta |
+| CTA del header | "Consultanos por WhatsApp" | "Consultanos" + ícono (el lector de pantalla oye "Consultanos por WhatsApp") |
+| Botón de WhatsApp en cards y Ubicación | texto largo / teléfono | "Consultanos" + ícono verde de WhatsApp. Hero, FAQ y cierre de /departamentos conservan el texto completo |
+| Servicios | franja en la home debajo de los 5 datos | sale de la home. Bloque "Incluido en todos los departamentos" en /departamentos (lista de una línea con ícono) + mismo texto en "Comodidades" de cada depto |
+| Ubicación | tarjeta sin encabezado, fondo blanco igual que Tarifas, mapa detrás de "Ver mapa" | encabezado propio (eyebrow + título + bajada), fondo crema, mapa de Google cargado de entrada con la ficha del negocio, sin "Abrir en Google Maps" (tarjeta y mapa del mismo alto) |

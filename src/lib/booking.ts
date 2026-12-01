@@ -64,3 +64,18 @@ export function addDaysISO(iso: string, days: number) {
   const t = Date.parse(iso + 'T12:00:00Z') + days * 86_400_000
   return new Date(t).toISOString().slice(0, 10)
 }
+
+/**
+ * Regla huéspedes ↔ departamento del formulario (pedido del cliente: hoy se podía elegir 6 huéspedes y el D5).
+ * - `fits`: el depto admite esa cantidad (las opciones que no entran se muestran deshabilitadas con "hasta N").
+ * - `fitApartment`: si al cambiar huéspedes el depto elegido deja de entrar, vuelve a "Cualquiera" y avisa.
+ */
+export const fits = (guests: number, capacity: number) => guests <= capacity
+
+export function fitApartment(guests: number, apartment: string, capacities: Record<string, number>) {
+  if (!apartment || capacities[apartment] === undefined || fits(guests, capacities[apartment]))
+    return { apartment, reset: false }
+  return { apartment: '', reset: true }
+}
+
+export const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())

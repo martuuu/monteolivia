@@ -7,25 +7,42 @@ import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { LangSwitch } from './LangSwitch'
 import { cx } from '@/components/ui/styles'
+import { WhatsAppIcon } from '@/components/icons'
 
 export type HeaderLabels = {
+  /** nombre accesible del nav de escritorio */
+  main: string
   apartments: string
   rates: string
-  guests: string
-  book: string
-  bookNow: string
+  location: string
+  reviews: string
+  faq: string
+  enquiries: string
+  /** CTA del header: abre WhatsApp directo. Visible "Consultanos" + ícono; el lector de pantalla oye "… por WhatsApp" */
+  ask: string
+  viaWhatsapp: string
+  /** Botón grande del menú mobile ("Consultanos por WhatsApp") */
+  waCta: string
   menu: string
   close: string
   langLabel: string
   switchTo: string
 }
 
-type Props = { locale: Locale; labels: HeaderLabels; phone: string; phoneHref: string; address: string }
+type Props = {
+  locale: Locale
+  labels: HeaderLabels
+  phone: string
+  phoneHref: string
+  /** wa.me con el saludo de consulta */
+  waHref: string
+  address: string
+}
 
 const navLink =
   'mo-underline px-0.5 pt-1.5 pb-2 text-ink hover:text-teal aria-[current=page]:font-semibold aria-[current=page]:text-teal'
 
-export function SiteHeader({ locale, labels, phone, phoneHref, address }: Props) {
+export function SiteHeader({ locale, labels, phone, phoneHref, waHref, address }: Props) {
   const pathname = usePathname()
   const [hidden, setHidden] = useState(false)
   const [open, setOpen] = useState(false)
@@ -64,7 +81,8 @@ export function SiteHeader({ locale, labels, phone, phoneHref, address }: Props)
   const items = [
     { href: '/departamentos' as const, label: labels.apartments, current: onApartments, id: 'apartments' },
     { href: { pathname: '/' as const, hash: 'tarifas' }, label: labels.rates, id: 'rates' },
-    { href: { pathname: '/' as const, hash: 'huespedes' }, label: labels.guests, id: 'guests' },
+    { href: { pathname: '/' as const, hash: 'ubicacion' }, label: labels.location, id: 'location' },
+    { href: { pathname: '/' as const, hash: 'opiniones' }, label: labels.reviews, id: 'reviews' },
   ]
 
   return (
@@ -90,7 +108,7 @@ export function SiteHeader({ locale, labels, phone, phoneHref, address }: Props)
         </Link>
 
         <nav
-          aria-label="Principal"
+          aria-label={labels.main}
           className="hidden items-center gap-[clamp(14px,2.2vw,30px)] text-[16.5px] font-medium min-[1081px]:flex"
         >
           {items.map((it) => (
@@ -105,15 +123,19 @@ export function SiteHeader({ locale, labels, phone, phoneHref, address }: Props)
               {it.label}
             </Link>
           ))}
-          <Link
-            href={{ pathname: '/', hash: 'reserva' }}
-            className="bg-teal hover:bg-teal-dark ml-1 inline-flex min-h-[44px] items-center rounded-full px-5 py-[11px] font-semibold text-white transition-colors hover:text-white"
-            data-track="cta_click"
-            data-track-cta_id="reservar"
+          {/* Abre WhatsApp directo (pedido del cliente) */}
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener"
+            className="bg-teal hover:bg-teal-dark ml-1 inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-[11px] font-semibold whitespace-nowrap text-white transition-colors hover:text-white"
+            data-track="whatsapp_click"
             data-track-location="nav"
           >
-            {labels.book}
-          </Link>
+            <WhatsAppIcon size={17} />
+            {labels.ask}
+            <span className="sr-only">{labels.viaWhatsapp}</span>
+          </a>
         </nav>
 
         <div className="flex items-center gap-2.5">
@@ -166,9 +188,15 @@ export function SiteHeader({ locale, labels, phone, phoneHref, address }: Props)
             {[
               ...items,
               {
-                href: { pathname: '/' as const, hash: 'reserva' },
-                label: labels.bookNow,
-                id: 'book',
+                href: { pathname: '/' as const, hash: 'preguntas' },
+                label: labels.faq,
+                id: 'faq',
+                current: false,
+              },
+              {
+                href: { pathname: '/' as const, hash: 'consultas' },
+                label: labels.enquiries,
+                id: 'enquiries',
                 current: false,
               },
             ].map((it, i) => (
@@ -179,9 +207,7 @@ export function SiteHeader({ locale, labels, phone, phoneHref, address }: Props)
                 aria-current={it.current ? 'page' : undefined}
                 className={cx(
                   'font-display flex items-baseline gap-3.5 text-[clamp(2rem,6vw,3.2rem)] leading-tight',
-                  it.id === 'book' || it.current
-                    ? 'text-orange hover:text-white'
-                    : 'hover:text-orange text-white',
+                  it.current ? 'text-orange hover:text-white' : 'hover:text-orange text-white',
                 )}
                 data-track="nav_click"
                 data-track-target={it.id}
@@ -194,6 +220,18 @@ export function SiteHeader({ locale, labels, phone, phoneHref, address }: Props)
               </Link>
             ))}
           </nav>
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener"
+            onClick={() => setOpen(false)}
+            className="bg-orange text-ink-deep hover:bg-orange-hover hover:text-ink-deep mb-6 inline-flex min-h-[56px] items-center justify-center gap-2.5 self-start rounded-full px-7 py-4 text-[17.5px] font-semibold"
+            data-track="whatsapp_click"
+            data-track-location="menu_cta"
+          >
+            <WhatsAppIcon size={19} />
+            {labels.waCta}
+          </a>
           <div className="flex flex-wrap gap-[18px] text-[15px] text-white/65">
             <a
               href={phoneHref}

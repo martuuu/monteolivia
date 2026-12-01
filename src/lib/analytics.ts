@@ -25,6 +25,9 @@ export type EventName =
   | 'review_submit'
   | 'tours_scroll'
   | 'hero_video'
+  | 'hero_slide'
+  | 'faq_open'
+  | 'booking_email'
 
 export type EventParams = Record<string, string | number | boolean | undefined>
 

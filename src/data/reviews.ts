@@ -2,8 +2,10 @@ import type { Locale } from '@/i18n/routing'
 
 export type Review = {
   n: number
-  /** Estrellas (1–5). Las reseñas del sitio anterior no tenían puntaje: se asignó 5 por su contenido (validar con el cliente). */
-  rating: number
+  /** De dónde sale la reseña. Se muestra en la tarjeta ("Airbnb · oct 2026"). */
+  source: 'airbnb' | 'google' | 'web'
+  /** Estrellas reales (1–5). Las del sitio anterior no tenían puntaje: van sin estrellas. */
+  rating?: number
   name: string
   city?: string
   date: string
@@ -12,13 +14,74 @@ export type Review = {
 }
 
 /**
- * Reseñas reales publicadas en el sitio anterior (monteoliviasuites.com.ar/es/comentarios, 2019–2023).
+ * Reseñas recientes de Airbnb (perfil del anfitrión, 2026) y de Google (ficha del negocio, 2025–2026), texto original
+ * y 5★ reales, y reseñas reales publicadas
+ * en el sitio anterior (monteoliviasuites.com.ar/es/comentarios, 2019–2023).
  * Texto original sin traducir. Selección curada; el archivo completo (58) está en reviews-archive.json.
  */
 export const reviews: Review[] = [
+  // Airbnb (perfil del anfitrión). Sin día exacto: se usa el 1.º del mes (la tarjeta muestra mes y año).
+  {
+    n: 103,
+    source: 'airbnb',
+    rating: 5,
+    name: 'Daniel',
+    city: 'São Paulo',
+    date: '2026-10-01',
+    lang: 'es',
+    text: 'Matías siempre fue muy amable y servicial. ¡Recomiendo mucho sus departamentos!',
+  },
+  {
+    n: 102,
+    source: 'airbnb',
+    rating: 5,
+    name: 'Florencia',
+    date: '2026-09-01',
+    lang: 'es',
+    text: 'Eramos 2 adultos y 2 niños, el departamento super cómodo, tiene todo lo que se necesita. El lavasecarropas para los días de ski, infaltable! Muy bien climatizado y Matias super atento y amable.',
+  },
+  {
+    n: 101,
+    source: 'airbnb',
+    rating: 5,
+    name: 'Fernando',
+    date: '2026-08-01',
+    lang: 'es',
+    text: 'Todo excelente, muchos utensillos de cocina y el lavaropa ayuda un monton. La pasamos genial',
+  },
+  // Google (ficha "Monte Olivia Suites", leídas el 01/12/2026). Fecha por el mes publicado en guías turísticas
+  // (Google solo muestra "hace N meses"). Se dejó afuera una de 2023 que dice "caminando son 15 minutos" al centro.
+  {
+    n: 203,
+    source: 'google',
+    rating: 5,
+    name: 'Patricio M.',
+    date: '2026-01-01',
+    lang: 'es',
+    text: 'Departamentos increíbles, super cuidados; atendidos hasta el último detalle y equipados para que no te falte absolutamente nada en tu estadía. La comunicación fluida con la gente que maneja el lugar hace que la estadía sea perfecta. Vistas increíbles desde sus ventanas.',
+  },
+  {
+    n: 202,
+    source: 'google',
+    rating: 5,
+    name: 'Cecilia B.',
+    date: '2025-09-01',
+    lang: 'es',
+    text: 'Excelentes es poco, son dtpos amplios, con calefacción impecable. Los muebles son de calidad. Tenes de todo cerca para comprar. Amo el Lavarropas ! Seguimos eligiendo todos los años.',
+  },
+  {
+    n: 201,
+    source: 'google',
+    rating: 5,
+    name: 'Isabel H.',
+    date: '2025-08-01',
+    lang: 'es',
+    text: 'Los departamentos son muy cómodos, confortables y cuidado en cada detalle. Las camas son super cómodas. Tiene locker abajo para guardar los equipos de esquí. Muy moderno y con todo lo que necesitas para sentirte como en tu casa. Además Matías esta atento siempre para cada necesidad. Excelente siempre vamos al mismo lugar.',
+  },
+  // Sitio anterior (2019–2023)
   {
     n: 58,
-    rating: 5,
+    source: 'web',
     name: 'Herminia',
     city: 'Buenos Aires',
     date: '2023-09-17',
@@ -27,7 +90,7 @@ export const reviews: Review[] = [
   },
   {
     n: 57,
-    rating: 5,
+    source: 'web',
     name: 'Carolina',
     city: 'Buenos Aires',
     date: '2023-07-30',
@@ -36,7 +99,7 @@ export const reviews: Review[] = [
   },
   {
     n: 54,
-    rating: 5,
+    source: 'web',
     name: 'Marisol',
     date: '2023-03-11',
     lang: 'es',
@@ -44,7 +107,7 @@ export const reviews: Review[] = [
   },
   {
     n: 52,
-    rating: 5,
+    source: 'web',
     name: 'Patricia',
     date: '2023-02-14',
     lang: 'es',
@@ -52,23 +115,15 @@ export const reviews: Review[] = [
   },
   {
     n: 50,
-    rating: 5,
+    source: 'web',
     name: 'Florencia',
     date: '2023-01-25',
     lang: 'es',
     text: 'Estuvimos una semana, somos una familia de 5 y es súper cómodo, equipado y confortable! Todo nuevo y súper limpio! La atención genial! Sin duda volveríamos!!!',
   },
   {
-    n: 43,
-    rating: 5,
-    name: 'Andrea',
-    date: '2022-10-06',
-    lang: 'es',
-    text: 'Excelente el departamento. Muy confortable, electrodomésticos impecables, ducha impecable, camas muy cómodas.... todo de lujo. Muy buena ubicación, a 20 minutos del centro si estás en auto. Con variedad de negocios a una cuadra de distancia... Recomendable !! Gracias Matías por la atención de todas las consultas y tu amabilidad!',
-  },
-  {
     n: 38,
-    rating: 5,
+    source: 'web',
     name: 'Verónica',
     date: '2022-09-05',
     lang: 'es',
@@ -76,7 +131,7 @@ export const reviews: Review[] = [
   },
   {
     n: 36,
-    rating: 5,
+    source: 'web',
     name: 'María Inés',
     date: '2022-08-27',
     lang: 'es',
@@ -84,7 +139,7 @@ export const reviews: Review[] = [
   },
   {
     n: 34,
-    rating: 5,
+    source: 'web',
     name: 'Romina',
     date: '2022-08-22',
     lang: 'es',
@@ -92,7 +147,7 @@ export const reviews: Review[] = [
   },
   {
     n: 27,
-    rating: 5,
+    source: 'web',
     name: 'Florencia',
     date: '2021-09-02',
     lang: 'es',
@@ -100,7 +155,7 @@ export const reviews: Review[] = [
   },
   {
     n: 26,
-    rating: 5,
+    source: 'web',
     name: 'Mariana',
     city: 'Argentina',
     date: '2021-08-25',
@@ -109,7 +164,7 @@ export const reviews: Review[] = [
   },
   {
     n: 25,
-    rating: 5,
+    source: 'web',
     name: 'Gabriel',
     date: '2021-08-05',
     lang: 'es',
@@ -117,7 +172,7 @@ export const reviews: Review[] = [
   },
   {
     n: 13,
-    rating: 5,
+    source: 'web',
     name: 'Lucre',
     city: 'Buenos Aires',
     date: '2020-02-04',
@@ -125,17 +180,8 @@ export const reviews: Review[] = [
     text: 'Se trata de un departamento impecable, muy lindo y confortable, excelentemente equipado, y decorado con muy buen gusto. Es como hospedarse en un hotel de categoría, pero con las ventajas que brinda la privacidad y comodidad de un departamento propio. Volveríamos sin dudarlo.',
   },
   {
-    n: 20,
-    rating: 5,
-    name: 'Jochen',
-    city: 'Amberes, Bélgica',
-    date: '2020-02-28',
-    lang: 'en',
-    text: "This is the perfect place! Everything is very new and of high quality. The apartment instantly felt like home. Amazing amenities and services make it feel like you're staying in a classy hotel while still having the luxury of having your own apartment with a great kitchen, including a washing machine, a dryer and even a dishwasher. The center can be reached by foot in 15 minutes and there is a supermarket round the corner. Highly recommended!",
-  },
-  {
     n: 9,
-    rating: 5,
+    source: 'web',
     name: 'Hannah',
     city: 'Portland, EE.UU.',
     date: '2020-01-26',
@@ -144,7 +190,7 @@ export const reviews: Review[] = [
   },
   {
     n: 6,
-    rating: 5,
+    source: 'web',
     name: 'Peggy',
     city: 'Arizona, EE.UU.',
     date: '2020-01-09',
@@ -153,7 +199,7 @@ export const reviews: Review[] = [
   },
   {
     n: 2,
-    rating: 5,
+    source: 'web',
     name: 'Teresa',
     city: 'Zúrich, Suiza',
     date: '2019-12-20',
@@ -162,7 +208,7 @@ export const reviews: Review[] = [
   },
   {
     n: 22,
-    rating: 5,
+    source: 'web',
     name: 'Eduarda',
     city: 'Río de Janeiro, Brasil',
     date: '2020-09-09',
@@ -171,7 +217,7 @@ export const reviews: Review[] = [
   },
   {
     n: 19,
-    rating: 5,
+    source: 'web',
     name: 'Sandra',
     city: 'Brasilia, Brasil',
     date: '2020-02-25',
@@ -180,7 +226,7 @@ export const reviews: Review[] = [
   },
   {
     n: 14,
-    rating: 5,
+    source: 'web',
     name: 'Amarildo',
     city: 'Brasilia, Brasil',
     date: '2020-02-07',
@@ -189,7 +235,7 @@ export const reviews: Review[] = [
   },
   {
     n: 21,
-    rating: 5,
+    source: 'web',
     name: 'Amanda',
     city: 'Coronel Vivida, Brasil',
     date: '2020-03-04',
@@ -198,9 +244,17 @@ export const reviews: Review[] = [
   },
 ]
 
-/** Ordena primero las reseñas en el idioma de la página (el resto queda en su idioma original). */
+const isRecent = (r: Review) => r.source !== 'web'
+
+/**
+ * Orden del carrusel: primero las recientes (Airbnb/Google, pedido del cliente), después las del idioma de la página
+ * y por fecha (el resto queda en su idioma original).
+ */
 export function reviewsFor(locale: Locale) {
   return [...reviews].sort(
-    (a, b) => Number(b.lang === locale) - Number(a.lang === locale) || b.date.localeCompare(a.date),
+    (a, b) =>
+      Number(isRecent(b)) - Number(isRecent(a)) ||
+      Number(b.lang === locale) - Number(a.lang === locale) ||
+      b.date.localeCompare(a.date),
   )
 }

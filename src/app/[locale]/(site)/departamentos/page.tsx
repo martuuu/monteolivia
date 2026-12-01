@@ -11,6 +11,7 @@ import { Photo } from '@/components/ui/Photo'
 import { ApartmentBlock } from '@/components/apartments/ApartmentBlock'
 import { ClosingCta } from '@/components/apartments/ClosingCta'
 import { ApartmentPicker } from '@/components/apartments/ApartmentPicker'
+import { IncludedServices } from '@/components/apartments/IncludedServices'
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await pageLocale()
@@ -45,21 +46,18 @@ export default async function ApartmentsPage() {
       >
         <div className="animate-mo-zoom absolute inset-0">
           <Photo
-            id="depto-3-portada"
+            id="depto-4-portada"
             alt={t('imageAlt')}
             fill
             fetchPriority="high"
             loading="eager"
             sizes="100vw"
-            className="object-cover object-[center_55%]"
+            className="object-cover object-[center_60%]"
           />
         </div>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,40,54,.55)_0%,rgba(11,40,54,.3)_35%,rgba(7,27,38,.82)_72%,rgba(7,27,38,.96)_100%)]" />
         <div className="wrap relative z-2 flex flex-col gap-[22px] pt-[140px] pb-[clamp(44px,6vh,72px)]">
           <div className="max-w-[820px]">
-            <p className="bg-night/55 text-orange m-0 mb-4 inline-flex items-center rounded-full border border-white/20 px-4 py-2 text-[clamp(14px,1.5vw,17px)] font-semibold tracking-[3px] uppercase backdrop-blur-sm">
-              {t('eyebrow')}
-            </p>
             <h1 className="font-display m-0 text-[clamp(2.8rem,7vw,5rem)] leading-[1.05] font-normal text-white [text-shadow:0_2px_24px_rgba(7,27,38,.6)]">
               {t('title')}
             </h1>
@@ -79,6 +77,8 @@ export default async function ApartmentsPage() {
           paxLabel: apt.pax === 2 ? c('exactly', { n: 2 }) : c('upTo', { n: apt.pax }),
         }))}
       />
+
+      <IncludedServices locale={locale} />
 
       {apartments.map((apt, i) => (
         <section

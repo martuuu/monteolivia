@@ -15,11 +15,12 @@ export async function SiteFooter() {
   const sections = [
     { href: '/departamentos' as const, label: n('apartments'), id: 'apartments' },
     { href: { pathname: '/' as const, hash: 'tarifas' }, label: n('rates'), id: 'rates' },
-    { href: { pathname: '/' as const, hash: 'huespedes' }, label: n('guests'), id: 'guests' },
-    { href: { pathname: '/' as const, hash: 'reserva' }, label: n('book'), id: 'book' },
+    { href: { pathname: '/' as const, hash: 'ubicacion' }, label: n('location'), id: 'location' },
+    { href: { pathname: '/' as const, hash: 'opiniones' }, label: n('reviews'), id: 'reviews' },
+    { href: { pathname: '/' as const, hash: 'preguntas' }, label: n('faq'), id: 'faq' },
+    { href: { pathname: '/' as const, hash: 'consultas' }, label: n('enquiries'), id: 'enquiries' },
     { href: { pathname: '/' as const, hash: 'galeria' }, label: n('gallery'), id: 'gallery' },
     { href: { pathname: '/' as const, hash: 'excursiones' }, label: n('tours'), id: 'tours' },
-    { href: { pathname: '/' as const, hash: 'ubicacion' }, label: n('location'), id: 'location' },
   ]
   return (
     <footer className="bg-ink text-white">

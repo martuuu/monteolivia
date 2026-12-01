@@ -10,20 +10,20 @@ const legacy: { source: string; destination: string }[] = [
   { source: '/es/departamentos', destination: '/departamentos' },
   { source: '/es/departamentos/departamento-:n(\\d)', destination: '/departamentos/departamento-:n' },
   { source: '/es/tarifas', destination: '/#tarifas' },
-  { source: '/es/reservas', destination: '/#reserva' },
-  { source: '/es/contacto', destination: '/#reserva' },
+  { source: '/es/reservas', destination: '/#consultas' },
+  { source: '/es/contacto', destination: '/#consultas' },
   { source: '/es/fotos', destination: '/#galeria' },
-  { source: '/es/comentarios', destination: '/#huespedes' },
+  { source: '/es/comentarios', destination: '/#opiniones' },
   { source: '/es/excursiones', destination: '/#excursiones' },
   { source: '/es/:path*', destination: '/' },
   // Inglés: /en/apartments y /en/apartments/apartment-N ya son las URLs nuevas
   { source: '/en/departamentos', destination: '/en/apartments' },
   { source: '/en/departamentos/departamento-:n(\\d)', destination: '/en/apartments/apartment-:n' },
   { source: '/en/rates', destination: '/en#tarifas' },
-  { source: '/en/reservation', destination: '/en#reserva' },
-  { source: '/en/contact', destination: '/en#reserva' },
+  { source: '/en/reservation', destination: '/en#consultas' },
+  { source: '/en/contact', destination: '/en#consultas' },
   { source: '/en/gallery', destination: '/en#galeria' },
-  { source: '/en/testimonials', destination: '/en#huespedes' },
+  { source: '/en/testimonials', destination: '/en#opiniones' },
   { source: '/en/tours', destination: '/en#excursiones' },
   // Joomla
   { source: '/index.php', destination: '/' },
@@ -36,6 +36,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   experimental: {
     globalNotFound: true,
+    agentUpgrade: 'security',
   },
   turbopack: {
     rules: {

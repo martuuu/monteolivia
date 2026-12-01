@@ -1,9 +1,17 @@
 'use client'
 
 import { useState } from 'react'
-import { addDaysISO, buildBookingMessage, nightsBetween, todayISO, type BookingStrings } from '@/lib/booking'
+import {
+  addDaysISO,
+  buildBookingMessage,
+  isEmail,
+  nightsBetween,
+  todayISO,
+  type BookingStrings,
+} from '@/lib/booking'
 import { track } from '@/lib/analytics'
 import { AirbnbIcon, MailIcon, WhatsAppIcon } from '@/components/icons'
+import { useEnquiry } from '@/components/ui/useEnquiry'
 
 export type ApartmentBookingLabels = {
   eyebrow: string
@@ -13,6 +21,14 @@ export type ApartmentBookingLabels = {
   sendVia: string
   mailSubject: string
   dateError: string
+  email: string
+  emailPlaceholder: string
+  emailHint: string
+  emailError: string
+  sendEmail: string
+  sending: string
+  sentText: string
+  fallbackText: string
   msg: BookingStrings
 }
 
@@ -36,8 +52,13 @@ export function ApartmentBooking({ apartment, pax, labels: l, whatsapp, email, a
   const [checkIn, setCheckIn] = useState('')
   const [checkOut, setCheckOut] = useState('')
   const [guests, setGuests] = useState(String(Math.min(2, pax)))
+  const [emailOpen, setEmailOpen] = useState(false)
+  const [visitorEmail, setVisitorEmail] = useState('')
+  const [emailError, setEmailError] = useState(false)
+  const { state, send } = useEnquiry(email)
   const invalid = !!checkIn && !!checkOut && nightsBetween(checkIn, checkOut) === 0
   const errId = `dp-${apartment}-err`
+  const emailId = `dp-${apartment}-email`
 
   const message = () => buildBookingMessage({ checkIn, checkOut, guests }, l.msg)
   const meta = (channel: string) =>
@@ -116,11 +137,9 @@ export function ApartmentBooking({ apartment, pax, labels: l, whatsapp, email, a
         </button>
         <button
           type="button"
-          disabled={invalid}
-          onClick={() => {
-            meta('email')
-            window.location.href = `mailto:${email}?subject=${encodeURIComponent(l.mailSubject)}&body=${encodeURIComponent(message())}`
-          }}
+          aria-expanded={emailOpen}
+          aria-controls={`${emailId}-panel`}
+          onClick={() => setEmailOpen((o) => !o)}
           className={`${chip} border border-white/40 bg-transparent text-white hover:bg-white/12`}
         >
           <MailIcon size={16} />
@@ -139,6 +158,65 @@ export function ApartmentBooking({ apartment, pax, labels: l, whatsapp, email, a
           Airbnb
         </a>
       </div>
+      {emailOpen && (
+        <form
+          id={`${emailId}-panel`}
+          noValidate
+          className="flex flex-col gap-2 border-t border-white/15 pt-3"
+          onSubmit={async (e) => {
+            e.preventDefault()
+            if (invalid) return
+            if (!isEmail(visitorEmail)) {
+              setEmailError(true)
+              return
+            }
+            meta('email')
+            const status = await send({ email: visitorEmail, text: message(), subject: l.mailSubject })
+            track('booking_email', { status, source: 'apartment_widget' })
+          }}
+        >
+          <label htmlFor={emailId} className={lbl}>
+            {l.email}
+          </label>
+          <div className="flex flex-wrap gap-2">
+            <input
+              id={emailId}
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              placeholder={l.emailPlaceholder}
+              value={visitorEmail}
+              onChange={(e) => {
+                setVisitorEmail(e.target.value)
+                setEmailError(false)
+              }}
+              aria-invalid={emailError || undefined}
+              aria-describedby={`${emailId}-hint`}
+              className={`${field} flex-1 basis-[180px]`}
+            />
+            <button
+              type="submit"
+              disabled={invalid || state === 'sending'}
+              className={`${chip} text-ink hover:bg-cream border-0 bg-white disabled:opacity-60`}
+            >
+              {state === 'sending' ? l.sending : l.sendEmail}
+            </button>
+          </div>
+          <p
+            id={`${emailId}-hint`}
+            className={`m-0 text-[14px] ${emailError ? 'text-orange font-medium' : 'text-white/70'}`}
+          >
+            {emailError ? l.emailError : l.emailHint}
+          </p>
+          <p role="status" className="text-orange m-0 text-[15px] font-medium empty:hidden">
+            {state === 'sent'
+              ? l.sentText
+              : state === 'fallback'
+                ? l.fallbackText.replace('{email}', email)
+                : ''}
+          </p>
+        </form>
+      )}
     </div>
   )
 }

@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test'
 
 const pages = [
-  { path: '/', lang: 'es', h1: 'Tu lugar en el fin del mundo', alt: '/en' },
-  { path: '/en', lang: 'en', h1: 'Your place at the end of the world', alt: '/' },
+  { path: '/', lang: 'es', h1: 'Tu refugio en el Fin del Mundo', alt: '/en' },
+  { path: '/en', lang: 'en', h1: 'Your retreat at the End of the World', alt: '/' },
   { path: '/departamentos', lang: 'es', h1: 'Departamentos', alt: '/en/apartments' },
   { path: '/en/apartments', lang: 'en', h1: 'Apartments', alt: '/departamentos' },
   {
@@ -61,16 +61,16 @@ const redirects: [string, string][] = [
   ['/es/departamentos', '/departamentos'],
   ['/es/departamentos/departamento-2', '/departamentos/departamento-2'],
   ['/es/tarifas', '/#tarifas'],
-  ['/es/reservas', '/#reserva'],
-  ['/es/contacto', '/#reserva'],
+  ['/es/reservas', '/#consultas'],
+  ['/es/contacto', '/#consultas'],
   ['/es/fotos', '/#galeria'],
-  ['/es/comentarios', '/#huespedes'],
+  ['/es/comentarios', '/#opiniones'],
   ['/es/excursiones', '/#excursiones'],
   ['/es/lo-que-sea', '/'],
   ['/en/rates', '/en#tarifas'],
-  ['/en/reservation', '/en#reserva'],
+  ['/en/reservation', '/en#consultas'],
   ['/en/gallery', '/en#galeria'],
-  ['/en/testimonials', '/en#huespedes'],
+  ['/en/testimonials', '/en#opiniones'],
   ['/en/tours', '/en#excursiones'],
   ['/index.php', '/'],
   ['/en/departamentos/departamento-2', '/en/apartments/apartment-2'],
@@ -96,7 +96,7 @@ test('404 con diseño y status correcto', async ({ page, request }) => {
     expect((await request.get(p)).status()).toBe(404)
   }
   await page.goto('/no-existe')
-  await expect(page.locator('h1')).toHaveText('Te perdiste en el fin del mundo')
+  await expect(page.locator('h1')).toHaveText('Te perdiste en el Fin del Mundo')
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/)
 })
 

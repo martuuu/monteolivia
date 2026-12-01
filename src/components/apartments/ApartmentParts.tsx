@@ -1,9 +1,17 @@
 import { getTranslations } from 'next-intl/server'
 import type { Locale } from '@/i18n/routing'
-import { SHARED_ROOMS, commonAmenities, roomCaption, tierLabel, type Apartment } from '@/data/apartments'
+import {
+  SHARED_ROOMS,
+  commonAmenities,
+  money,
+  roomCaption,
+  tierLabel,
+  type Apartment,
+} from '@/data/apartments'
 import { seasons, site } from '@/data/site'
 import { CheckIcon, PaxIcons } from '@/components/icons'
 import { toItem } from '@/lib/images'
+import { noBreak } from '@/components/ui/NoBreak'
 import { ApartmentBooking } from './ApartmentBooking'
 
 /**
@@ -70,13 +78,14 @@ export async function ApartmentDetails({ apt, locale }: P) {
       <p className="text-ink m-0 text-[18px] leading-[1.65]">{apt.p1[locale]}</p>
       <p className="text-slate m-0 text-[17px] leading-[1.65]">{apt.p2[locale]}</p>
 
+      {/* Info adicional: sigue la descripción (mismo texto), solo el título va en color */}
       {apt.notes && (
-        <div className="border-orange/45 bg-orange/10 rounded-xl border px-4 py-3">
+        <div>
           <p className="text-orange-text m-0 mb-1 text-[13px] font-semibold tracking-[2px] uppercase">
             {t('goodToKnow')}
           </p>
           {apt.notes[locale].map((n) => (
-            <p key={n} className="text-ink m-0 text-base leading-[1.55]">
+            <p key={n} className="text-slate m-0 text-[17px] leading-[1.65]">
               {n}
             </p>
           ))}
@@ -108,7 +117,7 @@ export async function ApartmentDetails({ apt, locale }: P) {
           {amenities.map((am) => (
             <li key={am} className="flex items-start gap-[9px]">
               <CheckIcon className="text-orange mt-[3px]" />
-              <span>{am}</span>
+              <span>{noBreak(am)}</span>
             </li>
           ))}
         </ul>
@@ -117,10 +126,12 @@ export async function ApartmentDetails({ apt, locale }: P) {
   )
 }
 
-export function ApartmentPrices({ apt, locale }: P) {
+export async function ApartmentPrices({ apt, locale }: P) {
+  const t = await getTranslations('Rates')
   const single = apt.prices.low.length === 1
   return (
     <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3">
+      <p className="text-slate col-span-full m-0 text-[15px] font-medium">{t('unit')}</p>
       {(['low', 'high'] as const).map((k) => {
         const dark = k === 'high'
         return (
@@ -143,7 +154,9 @@ export function ApartmentPrices({ apt, locale }: P) {
                   className={`flex justify-between gap-2.5 border-t py-1.5 text-[16.5px] ${dark ? 'border-white/14' : 'border-ink/8'}`}
                 >
                   <dt className={dark ? 'text-white/75' : 'text-slate'}>{tierLabel(p, single, locale)}</dt>
-                  <dd className={`m-0 font-semibold ${dark ? 'text-orange' : 'text-teal'}`}>U$S {p.usd}</dd>
+                  <dd className={`m-0 font-semibold ${dark ? 'text-orange' : 'text-teal'}`}>
+                    {money(p.usd, locale)}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -173,6 +186,14 @@ export async function ApartmentBookingBox({ apt }: { apt: Apartment }) {
         sendVia: t('sendVia'),
         mailSubject: b('mailSubjectApartment', { n: apt.n }),
         dateError: b('dateError'),
+        email: b('email'),
+        emailPlaceholder: b('emailPlaceholder'),
+        emailHint: b('emailHint'),
+        emailError: b('emailError'),
+        sendEmail: b('sendEmailShort'),
+        sending: b('sending'),
+        sentText: b('sentText'),
+        fallbackText: b.raw('fallbackText'),
         msg: {
           hello: b('msgHelloApartment', { n: apt.n, pax: paxTitle.toLowerCase() }),
           name: b.raw('msgName'),

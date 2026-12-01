@@ -178,3 +178,104 @@ export function PaxIcons({ count, size = 18 }: { count: number; size?: number })
     </span>
   )
 }
+
+/**
+ * Íconos de línea (24×24, trazo 1.8) para la franja "Incluido en tu estadía", distancias y distribución.
+ * Mismo lenguaje visual que el resto de los íconos del diseño.
+ */
+const LINE_PATHS = {
+  bed: [
+    'M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7',
+    'M3 15h18',
+    'M3 18v2M21 18v2',
+    'M6.5 9V7.5A1.5 1.5 0 0 1 8 6h2.5A1.5 1.5 0 0 1 12 7.5V9',
+  ],
+  wifi: [
+    'M2.5 9a14 14 0 0 1 19 0',
+    'M5.5 12.5a9.5 9.5 0 0 1 13 0',
+    'M8.7 16a5 5 0 0 1 6.6 0',
+    'M12 19.5h.01',
+  ],
+  linens: ['M5 4h14v4H5z', 'M6 8v12h12V8', 'M9 12h6M9 15.5h6'],
+  cleaning: [
+    'M14 3l-4.5 9',
+    'M6 12.5h8.5L16 21H5z',
+    'M8.5 16.5V21M11.5 16.5V21',
+    'M18 4.5v2M17 5.5h2M20 9v1.6M19.2 9.8h1.6',
+  ],
+  coffee: [
+    'M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z',
+    'M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16',
+    'M8 3.5c-.6.9.6 1.6 0 2.5M12 3.5c-.6.9.6 1.6 0 2.5',
+  ],
+  washer: [
+    'M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z',
+    'M4 7.5h16',
+    'M7 5.2h.01M10 5.2h.01',
+    'M12 9.8a4.6 4.6 0 1 1 0 9.2 4.6 4.6 0 0 1 0-9.2z',
+  ],
+  dishes: ['M4 20V8l2-4h12l2 4v12z', 'M4 8h16', 'M8 12.5h8', 'M12 12.5V17'],
+  luggage: [
+    'M7 7h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z',
+    'M9.5 7V4.5h5V7',
+    'M9 11v5M15 11v5',
+    'M8 20v1.5M16 20v1.5',
+  ],
+  lock: ['M6 11h12v9H6z', 'M8.5 11V8a3.5 3.5 0 0 1 7 0v3', 'M12 14.5v2.5'],
+  pin: [
+    'M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z',
+    'M12 7.2a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6z',
+  ],
+  car: [
+    'M5 16.5V12l2-5h10l2 5v4.5',
+    'M3.5 16.5h17',
+    'M5 12h14',
+    'M7 16.5v2M17 16.5v2',
+    'M7.5 14.2h.01M16.5 14.2h.01',
+  ],
+  walk: ['M13 4.2a1.6 1.6 0 1 1 0 .1', 'M10 21l2-6 3 3v3', 'M12 15l-1-5 4 1 2 3', 'M11 10l-3 2v3'],
+  cart: ['M3 4h2.5l2.2 10.5h10.6L20.5 7H6.4', 'M9 19a1.3 1.3 0 1 1 0 .1M17 19a1.3 1.3 0 1 1 0 .1'],
+  bus: [
+    'M6 3.5h12a1.5 1.5 0 0 1 1.5 1.5v12H4.5V5A1.5 1.5 0 0 1 6 3.5z',
+    'M4.5 11.5h15',
+    'M7.5 14.5h.01M16.5 14.5h.01',
+    'M6.5 17v2.5M17.5 17v2.5',
+  ],
+  plane: [
+    'M21 15.5l-8.5-4.5V5a1.5 1.5 0 0 0-3 0v6L3 15.5v2l6.5-2v3.5L7.5 20.5v1.5l4-1 4 1v-1.5l-2-1.5V15.5l7.5 2z',
+  ],
+  ship: [
+    'M3 17.5c1.5 1.3 3 1.3 4.5 0s3-1.3 4.5 0 3 1.3 4.5 0 3-1.3 4.5 0',
+    'M5 14.5l-1-4h16l-1 4',
+    'M7.5 10.5V7h9v3.5',
+    'M12 7V4',
+  ],
+  question: [
+    'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z',
+    'M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6',
+    'M12 17h.01',
+  ],
+} as const
+export type LineIconName = keyof typeof LINE_PATHS
+
+export function LineIcon({ name, size = 24, ...p }: P & { name: LineIconName }) {
+  return (
+    <svg
+      {...base(size, p)}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {LINE_PATHS[name].map((d) => (
+        <path key={d} d={d} />
+      ))}
+    </svg>
+  )
+}
+
+export function BedIcon(props: P) {
+  return <LineIcon {...props} name="bed" />
+}
